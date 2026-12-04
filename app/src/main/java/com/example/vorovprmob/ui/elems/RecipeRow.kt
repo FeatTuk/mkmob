@@ -1,4 +1,4 @@
-package com.example.vorovprmob.ui.PR20
+package com.example.vorovprmob.ui.elems
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row

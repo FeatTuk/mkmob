@@ -1,4 +1,4 @@
-package com.example.vorovprmob.ui
+package com.example.vorovprmob
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -12,6 +12,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.vorovprmob.ui.AuthHeader
+import com.example.vorovprmob.ui.AuthTextField
 
 @Composable
 fun AuthScreen(
@@ -52,7 +54,12 @@ fun AuthScreen(
 
         AuthTextField(label = "Email", value = email, onValueChange = { email = it })
         Spacer(modifier = Modifier.height(16.dp))
-        AuthTextField(label = "Password", value = password, onValueChange = { password = it }, isPassword = true)
+        AuthTextField(
+            label = "Password",
+            value = password,
+            onValueChange = { password = it },
+            isPassword = true
+        )
 
         Spacer(modifier = Modifier.height(32.dp))
 
@@ -71,9 +78,4 @@ fun AuthScreen(
             Text(text = "Log in", color = Color.White, fontSize = 16.sp)
         }
     }
-}
-@Preview(showBackground = true, widthDp = 360, heightDp = 800)
-@Composable
-fun AuthScreenPreview() {
-    AuthScreen(onLoginClick = { _, _ -> })
 }
