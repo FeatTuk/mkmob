@@ -20,6 +20,8 @@ fun AuthScreen(
     var email by remember { mutableStateOf("featytuk@mail.com") }
     var password by remember { mutableStateOf("123456780") }
 
+    val isFormValid = email.isNotBlank() && password.isNotBlank()
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -56,17 +58,20 @@ fun AuthScreen(
 
         Button(
             onClick = { onLoginClick(email, password) },
+            enabled = isFormValid,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp),
             shape = RoundedCornerShape(12.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF222222))
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFF222222),
+                disabledContainerColor = Color.Gray
+            )
         ) {
             Text(text = "Log in", color = Color.White, fontSize = 16.sp)
         }
     }
 }
-
 @Preview(showBackground = true, widthDp = 360, heightDp = 800)
 @Composable
 fun AuthScreenPreview() {
