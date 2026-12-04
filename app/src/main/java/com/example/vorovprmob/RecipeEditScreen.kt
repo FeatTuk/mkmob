@@ -1,14 +1,15 @@
 package com.example.vorovprmob
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.vorovprmob.ui.RecipeEditField
+import com.example.vorovprmob.ui.RecipeSaveButton
 import com.example.vorovprmob.viewmodel.RecipeViewModelPR18
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RecipeEditScreen(
     viewModel: RecipeViewModelPR18,
@@ -43,44 +44,32 @@ fun RecipeEditScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Text(
-                text = "Редактирование рецепта",
-                style = MaterialTheme.typography.headlineMedium
-            )
 
-            OutlinedTextField(
-                value = name,
-                onValueChange = { name = it },
-                label = { Text("Название") },
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            OutlinedTextField(
+            RecipeEditField(
+                label = "Difficult",
                 value = difficulty,
-                onValueChange = { difficulty = it },
-                label = { Text("Сложность") },
-                modifier = Modifier.fillMaxWidth()
+                placeholder = "Type difficult",
+                onValueChange = { difficulty = it }
             )
 
-            Button(
+            RecipeEditField(
+                label = "Name",
+                value = name,
+                placeholder = "Type name",
+                onValueChange = { name = it }
+            )
+
+            Spacer(modifier = Modifier.weight(1f))
+
+            RecipeSaveButton(
+                isLoading = isLoading,
                 onClick = {
                     val updated = recipe.copy(name = name, difficulty = difficulty)
                     viewModel.saveRecipe(token, updated) {
                         onBack()
                     }
-                },
-                modifier = Modifier.fillMaxWidth(),
-                enabled = !isLoading
-            ) {
-                if (isLoading) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(24.dp),
-                        color = MaterialTheme.colorScheme.onPrimary
-                    )
-                } else {
-                    Text("Save")
                 }
-            }
+            )
         }
     }
 }

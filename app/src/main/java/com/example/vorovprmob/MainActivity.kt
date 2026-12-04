@@ -1,6 +1,7 @@
 package com.example.vorovprmob
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import com.example.vorovprmob.ui.theme.Typography
 import androidx.activity.compose.setContent
@@ -23,9 +24,6 @@ class MainActivity : ComponentActivity() {
         setContent {
             MaterialTheme(typography = Typography) {
 
-                val postVm: PostViewModelPR14 = viewModel()
-                val todoVm: TodoViewModelPR15 = viewModel()
-                val productVm: ProductViewModelPR16And17 = viewModel()
                 val recipeVm: RecipeViewModelPR18 = viewModel()
                 val tokenVm: TokenViewModelPR19 = viewModel()
                 var isLoggedIn by remember { mutableStateOf(false) }
@@ -35,11 +33,22 @@ class MainActivity : ComponentActivity() {
                 if (!isLoggedIn) {
                     AuthScreen(
                         onLoginClick = { email, password ->
-                            tokenVm.getOrCreateToken(email, password) { token ->
-                                currentToken = token
-                                recipeVm.fetchRecipes(token)
-                                isLoggedIn = true
-                            }
+                            tokenVm.getOrCreateToken(
+                                identity = email,
+                                password = password,
+                                onTokenReady = { token ->
+                                    currentToken = token
+                                    recipeVm.fetchRecipes(token)
+                                    isLoggedIn = true
+                                },
+                                onError = { errorMsg ->
+                                    Toast.makeText(
+                                        this@MainActivity,
+                                        errorMsg,
+                                        Toast.LENGTH_LONG
+                                    ).show()
+                                }
+                            )
                         }
                     )
                 } else {
