@@ -13,7 +13,6 @@ import com.example.vorovprmob.viewmodel.RecipeViewModelPR18
 @Composable
 fun RecipeEditScreen(
     viewModel: RecipeViewModelPR18,
-    token: String,
     onBack: () -> Unit
 ) {
     val recipe = viewModel.selectedRecipe.value
@@ -30,20 +29,22 @@ fun RecipeEditScreen(
     }
 
     if (isLoading && recipe == null) {
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             CircularProgressIndicator()
         }
-    }
-    else if (recipe != null) {
+    } else if (recipe != null) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            RecipeEditField(
+                label = "Name",
+                value = name,
+                placeholder = "Type name",
+                onValueChange = { name = it }
+            )
 
             RecipeEditField(
                 label = "Difficult",
@@ -52,20 +53,13 @@ fun RecipeEditScreen(
                 onValueChange = { difficulty = it }
             )
 
-            RecipeEditField(
-                label = "Name",
-                value = name,
-                placeholder = "Type name",
-                onValueChange = { name = it }
-            )
-
             Spacer(modifier = Modifier.weight(1f))
 
             RecipeSaveButton(
                 isLoading = isLoading,
                 onClick = {
                     val updated = recipe.copy(name = name, difficulty = difficulty)
-                    viewModel.saveRecipe(token, updated) {
+                    viewModel.saveRecipe(updated) {
                         onBack()
                     }
                 }
