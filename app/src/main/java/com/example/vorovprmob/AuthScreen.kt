@@ -2,15 +2,15 @@ package com.example.vorovprmob
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.*
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.example.vorovprmob.ui.elems.AuthButton // <-- Импорт новой кнопки
 import com.example.vorovprmob.ui.elems.AuthHeader
 import com.example.vorovprmob.ui.elems.AuthTextField
 
@@ -38,18 +38,18 @@ fun AuthScreen(
             Text(
                 text = "Hello !",
                 style = MaterialTheme.typography.titleMedium,
-                color = Color.Gray,
+                color = Color(0xFF909090),
                 fontWeight = FontWeight.Normal
             )
             Text(
                 text = "WELCOME BACK",
                 style = MaterialTheme.typography.titleMedium,
-                color = Color.Black,
+                color = Color(0xFF303030),
                 fontWeight = FontWeight.Bold
             )
         }
 
-        Spacer(modifier = Modifier.height(48.dp))
+        Spacer(modifier = Modifier.height(32.dp))
 
         AuthTextField(label = "Email", value = email, onValueChange = { email = it })
         Spacer(modifier = Modifier.height(16.dp))
@@ -60,21 +60,12 @@ fun AuthScreen(
             isPassword = true
         )
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
-        Button(
-            onClick = { onLoginClick(email, password) },
+        AuthButton(
+            text = "Log in",
             enabled = isFormValid,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp),
-            shape = RoundedCornerShape(12.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFF222222),
-                disabledContainerColor = Color.Gray
-            )
-        ) {
-            Text(text = "Log in", color = Color.White, fontSize = 16.sp)
-        }
+            onClick = { onLoginClick(email, password) }
+        )
     }
 }

@@ -1,4 +1,4 @@
-package com.example.vorovprmob.ui
+package com.example.vorovprmob.ui.elems
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height

@@ -1,4 +1,4 @@
-package com.example.vorovprmob.ui
+package com.example.vorovprmob.ui.elems
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
