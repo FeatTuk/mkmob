@@ -28,17 +28,18 @@ fun RecipeEditScreen(
         }
     }
 
-    if (isLoading && recipe == null) {
+    if (recipe == null) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             CircularProgressIndicator()
         }
-    } else if (recipe != null) {
+    } else {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+
             RecipeEditField(
                 label = "Name",
                 value = name,

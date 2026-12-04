@@ -31,8 +31,8 @@ fun RecipeCard(
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            RecipeRow(label = "Product:", value = recipe.name)
-            RecipeRow(label = "Difficulty:", value = recipe.difficulty)
+            RecipeRow(label = "Название:", value = recipe.name)
+            RecipeRow(label = "Сложность:", value = recipe.difficulty)
         }
     }
 }

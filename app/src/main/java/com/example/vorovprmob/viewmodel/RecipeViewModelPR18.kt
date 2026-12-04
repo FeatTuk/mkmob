@@ -20,6 +20,10 @@ class RecipeViewModelPR18(application: Application) : AndroidViewModel(applicati
     val selectedRecipe = mutableStateOf<Recipe?>(null)
     val isLoading = mutableStateOf(false)
 
+    fun selectRecipe(recipe: Recipe) {
+        selectedRecipe.value = recipe
+    }
+
     fun fetchRecipes() {
         viewModelScope.launch {
             try {
@@ -31,21 +35,6 @@ class RecipeViewModelPR18(application: Application) : AndroidViewModel(applicati
                 Log.d("RecipesViewModel", "Загружено рецептов: ${response.totalItems}")
             } catch (e: Exception) {
                 Log.e("RecipesDebug", "ОШИБКА загрузки списка: ${e.message}", e)
-            }
-        }
-    }
-
-    fun fetchRecipeById(id: String) {
-        viewModelScope.launch {
-            isLoading.value = true
-            try {
-                val token = tokenStore.getToken() ?: return@launch
-                val recipe = RetrofitClient.recipesAPI.getRecipeById("Bearer $token", id)
-                selectedRecipe.value = recipe
-            } catch (e: Exception) {
-                Log.e("RecipesDebug", "ОШИБКА загрузки рецепта: ${e.message}", e)
-            } finally {
-                isLoading.value = false
             }
         }
     }

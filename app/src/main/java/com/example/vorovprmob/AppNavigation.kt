@@ -1,13 +1,10 @@
 package com.example.vorovprmob
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
 import com.example.vorovprmob.RecipeEditScreen
 import com.example.vorovprmob.RecipeScreen
 import com.example.vorovprmob.AuthScreen
@@ -34,9 +31,7 @@ fun AppNavigation() {
                                 popUpTo("auth") { inclusive = true }
                             }
                         },
-                        onError = { errorMsg ->
-                            println("Ошибка: $errorMsg")
-                        }
+                        onError = {  }
                     )
                 }
             )
@@ -46,21 +41,13 @@ fun AppNavigation() {
             RecipeScreen(
                 viewModel = recipeVm,
                 onRecipeClick = { recipe ->
-                    navController.navigate("recipe_edit/${recipe.id}")
+                    recipeVm.selectRecipe(recipe)
+                    navController.navigate("recipe_edit")
                 }
             )
         }
 
-        composable(
-            route = "recipe_edit/{recipeId}",
-            arguments = listOf(navArgument("recipeId") { type = NavType.StringType })
-        ) { backStackEntry ->
-            val recipeId = backStackEntry.arguments?.getString("recipeId") ?: return@composable
-
-            LaunchedEffect(recipeId) {
-                recipeVm.fetchRecipeById(recipeId)
-            }
-
+        composable("recipe_edit") {
             RecipeEditScreen(
                 viewModel = recipeVm,
                 onBack = {
